@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce7">
+  <meta name="description" content="A little animated story made especially for {{ her_name }}.">
+  <title>A Little Story for {{ her_name }} ✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <main class="story" id="story">
+
+    <!-- Shared layered garden environment -->
+    <div class="world" id="world" aria-hidden="true">
+      <div class="sky-glow"></div>
+      <div class="sun"></div>
+      <div class="moon"><span class="moon-crater crater-one"></span><span class="moon-crater crater-two"></span><span class="moon-crater crater-three"></span></div>
+      <div class="stars" id="stars"></div>
+      <div class="shooting-star"></div>
+      <div class="cloud cloud-a"><i></i><b></b><em></em></div>
+      <div class="cloud cloud-b"><i></i><b></b><em></em></div>
+      <div class="cloud cloud-c"><i></i><b></b><em></em></div>
+      <div class="mountain mountain-back"></div>
+      <div class="mountain mountain-front"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+      <div class="garden-glow"></div>
+      <div class="garden-ground"></div>
+      <div class="flower-patch patch-left"></div>
+      <div class="flower-patch patch-right"></div>
+      <div class="fireflies" id="fireflies"></div>
+      <div class="butterflies" id="butterflies">
+        <span class="butterfly butterfly-one">✧</span>
+        <span class="butterfly butterfly-two">✧</span>
+        <span class="butterfly butterfly-three">✧</span>
+      </div>
+      <div class="petal-layer" id="petals"></div>
+      <div class="foreground-blur"></div>
+    </div>
+
+    <header class="hud">
+      <a class="wordmark" href="#" aria-label="A little story"><span class="wordmark-flower">✿</span> a little story</a>
+      <div class="hud-right">
+        <div class="scene-progress" aria-label="Story progress"><span id="progressBar"></span></div>
+        <span class="progress-label" id="progressLabel">A little surprise</span>
+      </div>
+    </header>
+
+    <!-- Scene 1 -->
+    <section class="scene scene-welcome active" id="sceneWelcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-composition">
+        <div class="sunbeam-label"><span class="tiny-spark">✦</span> A LITTLE CORNER OF THE WORLD <span class="tiny-spark">✦</span></div>
+        <div class="welcome-card glass-card">
+          <div class="welcome-flower" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><g transform="translate(50 45)"><g fill="#f3a8bd"><ellipse cy="-22" rx="10" ry="18"/><ellipse cy="-22" rx="10" ry="18" transform="rotate(60)"/><ellipse cy="-22" rx="10" ry="18" transform="rotate(120)"/><ellipse cy="-22" rx="10" ry="18" transform="rotate(180)"/><ellipse cy="-22" rx="10" ry="18" transform="rotate(240)"/><ellipse cy="-22" rx="10" ry="18" transform="rotate(300)"/></g><circle r="10" fill="#f7d879"/><circle r="3" fill="#fff2c0"/></g><path d="M50 58 Q47 76 50 94" stroke="#79a77b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M49 77 Q29 65 25 80 Q38 90 49 80" fill="#8fbd8c"/><path d="M50 84 Q67 68 75 79 Q68 92 50 88" fill="#74a977"/></svg>
+          </div>
+          <p class="eyebrow">THIS LITTLE STORY IS FOR</p>
+          <h1 id="welcomeTitle">Hello, <em>{{ her_name }}</em><span class="title-period">.</span></h1>
+          <p class="welcome-copy">I made a tiny world for you.<br>Pick the sky you'd like to start beneath.</p>
+          <div class="sky-switch" role="group" aria-label="Choose day or night">
+            <button class="sky-choice selected" id="dayChoice" aria-pressed="true"><span class="choice-icon">☀</span><span>Day</span></button>
+            <button class="sky-choice" id="nightChoice" aria-pressed="false"><span class="choice-icon">☾</span><span>Night</span></button>
+            <span class="switch-glider" id="switchGlider"></span>
+          </div>
+          <button class="primary-button" id="beginButton">Let's begin <span class="button-arrow">↗</span></button>
+          <p class="welcome-footnote">A little sunshine, a little stardust, and a question for you.</p>
+        </div>
+        <div class="welcome-bottom-note"><span>✧</span> take your time <span>✧</span></div>
+      </div>
+    </section>
+
+    <!-- Reusable cartoon character -->
+    <template id="boyTemplate">
+      <svg class="boy-svg" viewBox="0 0 240 350" role="img" aria-label="A shy cartoon boy holding a flower">
+        <ellipse class="boy-shadow" cx="121" cy="333" rx="67" ry="11"/>
+        <g class="boy-legs">
+          <g class="leg leg-left"><path d="M91 251 Q88 286 86 313" stroke="#e8b18e" stroke-width="23" stroke-linecap="round" fill="none"/><path d="M85 311 Q68 316 66 330 Q67 338 103 337 Q114 334 106 324 L94 312Z" fill="#5b526c"/></g>
+          <g class="leg leg-right"><path d="M145 251 Q151 285 154 313" stroke="#e8b18e" stroke-width="23" stroke-linecap="round" fill="none"/><path d="M150 312 Q134 319 137 331 Q141 338 175 334 Q184 329 170 319 L159 311Z" fill="#5b526c"/></g>
+        </g>
+        <g class="boy-body">
+          <path d="M78 160 Q72 184 77 252 Q119 269 164 251 Q168 196 155 160 Q120 145 78 160Z" fill="#93a8bd"/>
+          <path d="M91 163 Q118 180 147 163" stroke="#d9e2ea" stroke-width="4" fill="none" opacity=".75"/>
+          <path d="M113 174 L119 195 L129 174" fill="#f8e5de" opacity=".75"/>
+          <path d="M107 193 Q120 202 133 193" stroke="#718aa2" stroke-width="2" fill="none"/>
+          <g class="boy-arms">
+            <g class="arm arm-left"><path d="M81 171 Q62 193 59 225 Q57 236 69 240" stroke="#e8b18e" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M62 227 Q51 234 55 243 Q63 253 73 241" fill="#e8b18e"/></g>
+            <g class="arm arm-right"><path d="M154 172 Q176 194 176 220 Q176 232 165 237" stroke="#e8b18e" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M163 231 Q176 229 180 239 Q179 250 165 245" fill="#e8b18e"/></g>
+          </g>
+        </g>
+        <g class="boy-head">
+          <path d="M79 78 Q83 35 123 34 Q166 36 164 91 L157 147 Q141 171 118 170 Q91 165 81 143Z" fill="#e8b18e"/>
+          <path d="M78 94 Q65 52 96 31 Q124 8 155 29 Q180 47 165 99 Q156 76 144 69 Q121 82 91 67Z" fill="#4a3a43"/>
+          <path d="M91 45 Q105 18 136 27" stroke="#70505a" stroke-width="7" stroke-linecap="round" fill="none" opacity=".55"/>
+          <path d="M85 102 Q77 113 84 124" stroke="#d79a7d" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <ellipse cx="105" cy="111" rx="4.4" ry="6" fill="#493b42"/><ellipse cx="143" cy="111" rx="4.4" ry="6" fill="#493b42"/>
+          <circle cx="106.5" cy="109" r="1.4" fill="#fff"/><circle cx="144.5" cy="109" r="1.4" fill="#fff"/>
+          <path d="M97 99 Q105 94 112 98 M136 98 Q145 93 151 99" stroke="#594148" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M120 116 Q116 127 123 129" stroke="#cf8e73" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="boy-blush" fill="#df8e8b" opacity=".55"><ellipse cx="95" cy="132" rx="10" ry="5"/><ellipse cx="151" cy="132" rx="10" ry="5"/></g>
+          <path class="boy-mouth" d="M111 143 Q121 152 132 142" stroke="#a95760" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M80 83 Q68 70 80 50" stroke="#4a3a43" stroke-width="9" stroke-linecap="round" fill="none"/>
+        </g>
+        <g class="held-flower" transform="translate(181 220)">
+          <path d="M0 6 Q-3 39 6 59" stroke="#6f9c6c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M2 35 Q-19 22 -18 39 Q-8 48 3 40" fill="#81af7c"/>
+          <g transform="translate(-2 0)" fill="#ee8faa">
+            <ellipse cy="-13" rx="7" ry="13"/><ellipse cy="-13" rx="7" ry="13" transform="rotate(72)"/><ellipse cy="-13" rx="7" ry="13" transform="rotate(144)"/><ellipse cy="-13" rx="7" ry="13" transform="rotate(216)"/><ellipse cy="-13" rx="7" ry="13" transform="rotate(288)"/>
+          </g><circle cy="0" r="6" fill="#f7d476"/>
+        </g>
+      </svg>
+    </template>
+
+    <!-- Scene 2: proposal -->
+    <section class="scene scene-proposal" id="sceneProposal" aria-labelledby="proposalTitle">
+      <div class="scene-kicker"><span class="kicker-line"></span> A LITTLE VISITOR <span class="kicker-line"></span></div>
+      <div class="proposal-stage">
+        <div class="spotlight"></div>
+        <div class="character-wrap proposal-character" id="proposalCharacter"></div>
+        <div class="proposal-sparkles" id="proposalSparkles"></div>
+        <div class="proposal-copy">
+          <p class="eyebrow">HE'S A LITTLE SHY</p>
+          <h2 id="proposalTitle">Someone brought<br><em>you a flower.</em></h2>
+          <p class="scene-subcopy" id="proposalCaption">He rehearsed what to say… about seventeen times.</p>
+        </div>
+      </div>
+      <div class="scene-bottom">
+        <button class="primary-button" id="proposalContinue">What does he want to ask? <span class="button-arrow">→</span></button>
+        <span class="soft-hint">psst… he's hoping you'll be nice ♡</span>
+      </div>
+    </section>
+
+    <!-- Scene 3: question -->
+    <section class="scene scene-question" id="sceneQuestion" aria-labelledby="questionTitle">
+      <div class="question-composition">
+        <div class="bloom-ring" aria-hidden="true"><span>✿</span><span>✧</span><span>❀</span><span>✦</span><span>✿</span><span>❀</span></div>
+        <div class="question-card glass-card">
+          <p class="eyebrow">A LITTLE QUESTION, JUST FOR YOU</p>
+          <div class="question-flower" aria-hidden="true">🌷</div>
+          <h2 id="questionTitle" class="typing-question">Do you need me today?</h2>
+          <p class="question-subcopy">No pressure, Susie. Just wanted to ask. ♡</p>
+          <div class="answer-buttons">
+            <button class="answer-button yes-button" id="yesButton"><span>YES</span><b>♥</b></button>
+            <button class="answer-button no-button" id="noButton"><span>NO</span><b>☾</b></button>
+          </div>
+          <p class="answer-footnote">Either answer is okay. I'm sending you a smile anyway.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4A: no / sleepy ending -->
+    <section class="scene scene-no" id="sceneNo" aria-labelledby="noTitle">
+      <div class="no-composition">
+        <div class="bedroom-window">
+          <div class="window-moon"></div><div class="window-stars" id="bedStars"></div>
+          <div class="window-cross vertical"></div><div class="window-cross horizontal"></div>
+        </div>
+        <div class="bedside-lamp"><span></span><i></i></div>
+        <div class="sleepy-room-copy">
+          <p class="eyebrow">WELL, THAT'S ALRIGHT</p>
+          <h2 id="noTitle">Okay, I'll get<br><em>some sleep then.</em></h2>
+          <p>Sweet dreams, Susie.<br>I'll be here whenever you need me. ♡</p>
+        </div>
+        <div class="sleep-bed">
+          <div class="pillow"></div>
+          <div class="sleep-character character-wrap" id="sleepCharacter"></div>
+          <div class="blanket"></div>
+          <div class="bed-base"></div>
+        </div>
+        <div class="zzz zzz-one">Z<span>z</span></div><div class="zzz zzz-two">Z<span>z</span></div><div class="zzz zzz-three">z</div>
+      </div>
+      <button class="primary-button replay-button" id="replayNo">Watch our little story again <span class="button-arrow">↻</span></button>
+    </section>
+
+    <!-- Scene 4B: yes / romantic ending -->
+    <section class="scene scene-yes" id="sceneYes" aria-labelledby="yesTitle">
+      <div class="yes-vignette"></div>
+      <div class="yes-character character-wrap" id="yesCharacter"></div>
+      <div class="yes-copy">
+        <p class="eyebrow">THEN THE NIGHT IS OURS</p>
+        <div class="yes-star-divider"><span>✦</span> <i></i> <span>✦</span></div>
+        <h2 id="yesTitle">I'll wait<br><em>for you.</em><span class="heart-dot">♥</span></h2>
+        <p class="yes-message">Take your time, Susie.<br>Some people are worth waiting for.</p>
+        <div class="yes-signature">— {{ your_name }} <span>♡</span></div>
+      </div>
+      <button class="replay-link" id="replayYes">Experience again <span>↻</span></button>
+    </section>
+
+    <footer class="story-footer"><span>made with a little extra care</span><span class="footer-heart">♥</span></footer>
+  </main>
+
+  <script>
+    window.STORY_CONFIG = { herName: {{ her_name|tojson }}, senderName: {{ your_name|tojson }} };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>
